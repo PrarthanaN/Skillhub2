@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Skill Hub — Local Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f0f1a; --bg2:#0b1330;
+      --violet:#8b5cf6; --blue:#3b82f6; --white:#ffffff; --muted:#bfc6d8;
+      --card-glow: 0 6px 20px rgba(139,92,246,0.15);
+    }
+    *{box-sizing:border-box;font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    html,body{height:100%;margin:0;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--white);-webkit-font-smoothing:antialiased}
+    .container{max-width:1200px;margin:0 auto;padding:28px}
+    header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(10,10,20,0.6),rgba(10,10,20,0.15));backdrop-filter:blur(6px);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:16px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;box-shadow:var(--card-glow)}
+    nav{margin-left:auto;display:flex;gap:8px}
+    .nav-btn{background:transparent;border:0;color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .nav-btn.active{color:var(--white);background:linear-gradient(90deg,rgba(139,92,246,0.12),rgba(59,130,246,0.08));box-shadow:var(--card-glow)}
+    .cta{background:linear-gradient(90deg,var(--violet),var(--blue));padding:8px 14px;border-radius:10px;color:#fff;border:0;cursor:pointer;font-weight:700}
+    main{margin-top:22px}
+
+    /* Hero */
+    .hero{display:flex;gap:26px;align-items:center;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:14px}
+    .hero-left{flex:1}
+    .hero h1{font-size:clamp(28px,4vw,46px);margin:0 0 12px;line-height:1.05}
+    .hero p{color:var(--muted);margin:0 0 18px;font-size:16px}
+    .hero-actions{display:flex;gap:12px}
+    .hero .search{display:flex;gap:8px;background:rgba(255,255,255,0.03);padding:10px;border-radius:12px}
+    .hero input{background:transparent;border:0;color:var(--white);outline:none}
+    .hero-right{width:460px;min-width:300px;position:relative}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;padding:16px;box-shadow:var(--card-glow)}
+    .floating-img{position:absolute;right:-20px;top:-20px;width:220px;height:220px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);transform:rotate(-6deg);animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(-5deg)}100%{transform:translateY(0) rotate(-6deg)}}
+
+    /* features */
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:16px;border-radius:12px;box-shadow:var(--card-glow);transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(11,20,60,0.6)}
+    .card .icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .card h3{margin:8px 0;color:var(--white)}
+    .muted{color:var(--muted)}
+
+    /* Sections */
+    section{display:none;margin-top:18px}
+    section.active{display:block}
+
+    /* How it works */
+    .steps{display:flex;flex-direction:column;gap:12px}
+    .step{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);padding:12px;border-radius:12px}
+    .step .num{width:44px;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--violet),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:800}
+
+    /* Dashboard */
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:14px}
+    .profile-edit input, .profile-edit textarea{width:100%;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--white);outline:none;margin-bottom:10px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--blue));font-weight:600}
+
+    /* Teams */
+    .teams-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    .team-card{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+
+    /* Members */
+    .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .member{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);cursor:pointer}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--violet),var(--blue));display:flex;align-items:center;justify-content:center;font-weight:700}
+    .pills{display:flex;gap:8px;flex-wrap:wrap}
+    .pill{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,#7c3aed,#06b6d4);font-size:12px}
+
+    /* Chat */
+    .chat{height:320px;border-radius:12px;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;flex-direction:column}
+    .messages{flex:1;overflow:auto;padding:6px;display:flex;flex-direction:column;gap:8px}
+    .msg{max-width:75%;padding:8px;border-radius:10px}
+    .msg.me{align-self:flex-end;background:linear-gradient(90deg,var(--violet),var(--blue));color:#fff}
+    .msg.other{align-self:flex-start;background:rgba(255,255,255,0.03);color:var(--white)}
+    .chat-input{display:flex;gap:8px;margin-top:8px}
+    .chat-input input{flex:1;padding:10px;border-radius:10px;border:0;background:rgba(255,255,255,0.03);color:var(--white)}
+
+    footer{text-align:center;color:var(--muted);padding:18px;margin-top:20px}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(3,6,20,0.6);z-index:80}
+    .modal.show{display:flex}
+    .modal .box{width:720px;max-width:94%;background:#07071a;padding:18px;border-radius:12px}
+
+    @media(max-width:900px){.hero{flex-direction:column}.hero-right{width:100%}.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand"><div class="logo">SH</div><div>
+        <div style="font-weight:800">Skill Hub</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Build teams. Ship faster.</div>
+      </div></div>
+      <nav>
+        <button class="nav-btn active" data-section="home">Home</button>
+        <button class="nav-btn" data-section="how">How it Works</button>
+        <button class="nav-btn" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="teams">Teams</button>
+      </nav>
+      <button class="cta" id="loginBtn">Login / Register</button>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="active">
+        <div class="hero">
+          <div class="hero-left">
+            <h1><span style="color:var(--violet)">Find</span> your perfect <strong>team</strong>, build faster.</h1>
+            <p>Search teammates by <strong>skills</strong>, verify certificates, create teams and chat — all in a local demo using <strong>localStorage</strong>.</p>
+            <div class="hero-actions">
+              <div class="hero-card">
+                <div style="font-weight:800">Quick Search</div>
+                <div style="display:flex;gap:8px;margin-top:8px"><input id="quickSearch" placeholder="Search skills e.g. React, ML" /><button class="cta" onclick="doSearch()">Search</button></div>
+              </div>
+              <button class="cta" onclick="switchSection('how')">How it Works</button>
+            </div>
+
+            <div class="features">
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px"><div class="icon" style="background:linear-gradient(90deg,#7c3aed,#06b6d4)">🔍</div><div><h3>Search by Skills</h3><div class="muted">Find teammates by tags and keywords.</div></div></div>
+              </div>
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px"><div class="icon" style="background:linear-gradient(90deg,#06b6d4,#7c3aed)">🧩</div><div><h3>Team Builder</h3><div class="muted">Create or join teams for projects & hackathons.</div></div></div>
+              </div>
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px"><div class="icon" style="background:linear-gradient(90deg,#1c64f2,#a78bfa)">📇</div><div><h3>Mini Profiles</h3><div class="muted">Compact LinkedIn-like profiles with certificates.</div></div></div>
+              </div>
+              <div class="card">
+                <div style="display:flex;align-items:center;gap:10px"><div class="icon" style="background:linear-gradient(90deg,#4f46e5,#06b6d4)">💬</div><div><h3>Team Chat</h3><div class="muted">Real-time-like chat powered by <strong>localStorage</strong>.</div></div></div>
+              </div>
+            </div>
+
+          </div>
+          <div class="hero-right">
+            <div class="hero-card">
+              <div style="display:flex;gap:12px;align-items:center">
+                <div style="flex:1">
+                  <div style="font-weight:800">Featured Team: Apollo</div>
+                  <div class="muted">AI research + Frontend</div>
+                  <div style="margin-top:8px" class="chips"><div class="chip">AI</div><div class="chip">React</div><div class="chip">Design</div></div>
+                </div>
+                <div style="width:110px">
+                  <img class="floating-img" src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3a8f6b6f3e8b7d5f1e9d6b2df1a9a6f3" alt="hero">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW -->
+      <section id="how">
+        <h2>How it Works</h2>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><div style="font-weight:700">Register / Login</div><div class="muted">Create account & profile. <strong>Bold</strong> your headline.</div></div></div>
+          <div class="step"><div class="num">2</div><div><div style="font-weight:700">Upload Certificates</div><div class="muted">Prove skills by uploading images / PDFs.</div></div></div>
+          <div class="step"><div class="num">3</div><div><div style="font-weight:700">Search Teammates</div><div class="muted">Use skill tags to find the right people.</div></div></div>
+          <div class="step"><div class="num">4</div><div><div style="font-weight:700">Create / Join Teams</div><div class="muted">Start a team for a hackathon or project.</div></div></div>
+          <div class="step"><div class="num">5</div><div><div style="font-weight:700">Team Chat</div><div class="muted">Communicate in team channels (local demo).</div></div></div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="grid">
+          <div>
+            <div class="card profile-edit">
+              <h3>Profile</h3>
+              <input id="fullName" placeholder="Full name" />
+              <input id="headline" placeholder="Headline / Bio" />
+              <input id="education" placeholder="Education" />
+              <input id="skillsInput" placeholder="Skills (comma separated)" />
+              <button class="cta" onclick="saveProfile()">Save Profile</button>
+            </div>
+
+            <div style="margin-top:12px" class="card">
+              <h3>Certificates</h3>
+              <input type="file" id="certFile" accept="image/*,.pdf" />
+              <input id="certName" placeholder="Certificate name" />
+              <button class="cta" onclick="uploadCert()">Upload</button>
+              <div id="certList" style="margin-top:12px"></div>
+            </div>
+
+          </div>
+          <div>
+            <div class="card">
+              <h3>Preview</h3>
+              <div id="profilePreview">
+                <div style="display:flex;gap:12px;align-items:center"><div class="avatar" id="previewAvatar">GH</div><div><div id="previewName" style="font-weight:700">Guest</div><div id="previewHeadline" class="muted">No headline yet</div></div></div>
+                <div style="margin-top:8px"><div style="font-weight:700">Skills</div><div id="previewSkills" class="pills"></div></div>
+                <div style="margin-top:8px"><div style="font-weight:700">Certificates</div><div id="previewCerts" class="muted">No certificates</div></div>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" class="card">
+              <h3>Team Chat (Demo)</h3>
+              <div style="display:flex;gap:8px;margin-bottom:8px"><input id="teamIdForChat" placeholder="Team ID (e.g. team-1)" /><button class="cta" onclick="joinChat()">Open Chat</button></div>
+              <div id="chatBox"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAMS -->
+      <section id="teams">
+        <h2>Teams</h2>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+          <input id="teamName" placeholder="Team name" />
+          <input id="teamTags" placeholder="Skills / tags (comma)" />
+          <button class="cta" onclick="createTeam()">Create Team</button>
+        </div>
+        <div style="display:flex;gap:14px">
+          <div style="flex:1">
+            <div class="teams-list" id="teamsList"></div>
+          </div>
+          <div style="width:360px">
+            <div class="card">
+              <h3>Search Teammates</h3>
+              <div style="display:flex;gap:8px;margin-bottom:8px"><input id="skillSearch" placeholder="Search by skill" /><button class="cta" onclick="doSearch()">Search</button></div>
+              <div id="popularTags" style="margin-top:8px" class="chips"></div>
+            </div>
+            <div style="margin-top:12px" class="card">
+              <h3>Members</h3>
+              <div id="membersList" class="members"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>©️ Skill Hub demo • LocalStorage powered • Save this file as <code>index.html</code> and open in a browser.</footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:800" id="modalTitle">Profile</div>
+        <button class="nav-btn" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Demo data / localStorage helpers ---------- */
+    const LS_PREFIX = 'skillhub_demo_v1_';
+    function lsGet(key, fallback) { try{ const v=localStorage.getItem(LS_PREFIX+key); return v?JSON.parse(v):fallback }catch(e){return fallback} }
+    function lsSet(key, val){ localStorage.setItem(LS_PREFIX+key, JSON.stringify(val)); }
+
+    // preload demo users & teams if not present
+    function preload(){
+      if(!lsGet('users')){
+        const users=[
+          {id:'u1',name:'Asha Kulkarni',headline:'ML Engineer',education:'IIT Bombay',skills:['Machine Learning','Python','TensorFlow'],certs:[]},
+          {id:'u2',name:'Ravi Deshmukh',headline:'Frontend Dev',education:'Pune Univ',skills:['React','HTML','CSS','Design'],certs:[]},
+          {id:'u3',name:'Neha Sharma',headline:'Fullstack',education:'IIIT',skills:['Node.js','React','AWS'],certs:[]}
+        ]; lsSet('users',users);
+      }
+      if(!lsGet('teams')){
+        const teams=[
+          {id:'team-1',name:'Apollo',tags:['AI','React'],members:['u1','u2']},
+          {id:'team-2',name:'Nova',tags:['Design','React'],members:['u2','u3']}
+        ]; lsSet('teams',teams);
+      }
+      if(!lsGet('messages')) lsSet('messages',{});
+    }
+    preload();
+
+    /* ---------- UI helpers ---------- */
+    const sections=document.querySelectorAll('main section');
+    document.querySelectorAll('.nav-btn[data-section]').forEach(btn=>btn.addEventListener('click',()=>{switchSection(btn.dataset.section)}));
+
+    function switchSection(name){
+      sections.forEach(s=>s.id===name? s.classList.add('active'): s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===name));
+      if(name==='teams') renderTeams();
+      if(name==='dashboard') renderProfilePreview();
+    }
+
+    // basic auth demo
+    let currentUserId = lsGet('currentUser',null);
+    document.getElementById('loginBtn').addEventListener('click',()=>{
+      openModal('Login / Register', loginRegisterHtml());
+    });
+
+    function loginRegisterHtml(){
+      return `
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><input id="regName" placeholder="Full name" style="flex:1" /><input id="regEdu" placeholder="Education" style="flex:1" /></div>
+          <div style="display:flex;gap:8px;margin-bottom:8px"><input id="regSkills" placeholder="Skills (comma)" style="flex:1" /><button class="cta" onclick="registerUser()">Register</button></div>
+          <hr style="margin:8px 0;border:none;border-top:1px dashed rgba(255,255,255,0.04)" />
+          <div style="display:flex;gap:8px"><select id="loginSelect" style="flex:1"></select><button class="cta" onclick="loginUser()">Login</button></div>
+        </div>
+      `;
+    }
+
+    function openModal(title,html){ document.getElementById('modalTitle').innerText=title; document.getElementById('modalContent').innerHTML=html; document.getElementById('modal').classList.add('show'); populateLoginSelect(); }
+    function closeModal(){ document.getElementById('modal').classList.remove('show'); }
+
+    function populateLoginSelect(){ const sel=document.getElementById('loginSelect'); if(!sel) return; sel.innerHTML=''; lsGet('users',[]).forEach(u=>{const o=document.createElement('option');o.value=u.id;o.textContent=u.name;sel.appendChild(o)});}
+
+    function registerUser(){ const name=document.getElementById('regName').value||'Guest'; const edu=document.getElementById('regEdu').value||''; const skills=(document.getElementById('regSkills').value||'').split(',').map(s=>s.trim()).filter(Boolean); const users=lsGet('users',[]); const id='u'+(Date.now()); users.push({id,name,headline:'',education:edu,skills,certs:[]}); lsSet('users',users); alert('Registered '+name); populateLoginSelect(); renderMembers(); }
+    function loginUser(){ const sel=document.getElementById('loginSelect'); if(!sel) return; currentUserId=sel.value; lsSet('currentUser',currentUserId); alert('Logged in'); closeModal(); renderProfilePreview(); }
+
+    /* Profile */
+    function saveProfile(){ const name=document.getElementById('fullName').value; const headline=document.getElementById('headline').value; const edu=document.getElementById('education').value; const skills=(document.getElementById('skillsInput').value||'').split(',').map(s=>s.trim()).filter(Boolean); if(!currentUserId){alert('Please login first (top right)');return} const users=lsGet('users',[]); const u=users.find(x=>x.id===currentUserId); if(!u)return; u.name=name||u.name; u.headline=headline; u.education=edu; u.skills=skills; lsSet('users',users); alert('Profile saved'); renderProfilePreview(); renderMembers(); }
+
+    function renderProfilePreview(){ const previewName=document.getElementById('previewName'); const previewHeadline=document.getElementById('previewHeadline'); const previewAvatar=document.getElementById('previewAvatar'); const previewSkills=document.getElementById('previewSkills'); const previewCerts=document.getElementById('previewCerts'); const users=lsGet('users',[]); const u=users.find(x=>x.id===currentUserId) || users[0] || {name:'Guest',headline:'',skills:[],certs:[]}; previewName.innerText=u.name; previewHeadline.innerText=u.headline||'No headline yet'; previewAvatar.innerText = u.name.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase(); previewSkills.innerHTML=''; (u.skills||[]).forEach(s=>{ const el=document.createElement('div'); el.className='pill'; el.innerText=s; previewSkills.appendChild(el); }); previewCerts.innerHTML=(u.certs&&u.certs.length)? u.certs.map(c=>`<div style="margin-top:6px">${c.name} <span class="muted">(${new Date(c.date).toLocaleDateString()})</span> <button class="nav-btn" onclick="viewCert('${u.id}','${c.id}')">View</button> <button class="nav-btn" onclick="verifyCert('${u.id}','${c.id}')">Mark Verify</button></div>`).join('') : '<div class="muted">No certificates</div>';
+    }
+
+    /* Certificates */
+    function uploadCert(){ if(!currentUserId){alert('Login first');return} const f=document.getElementById('certFile').files[0]; const name=document.getElementById('certName').value|| (f?f.name:'Untitled'); if(!f){alert('Select a file');return}
+      const reader=new FileReader(); reader.onload=function(e){ const data=e.target.result; const users=lsGet('users',[]); const u=users.find(x=>x.id===currentUserId); if(!u) return; const cert={id:'c'+Date.now(),name,date:Date.now(),data,verified:false}; u.certs=u.certs||[]; u.certs.push(cert); lsSet('users',users); alert('Uploaded'); renderProfilePreview(); }
+      reader.readAsDataURL(f);
+    }
+    function viewCert(uid,cid){ const users=lsGet('users',[]); const u=users.find(x=>x.id===uid); const c=u.certs.find(x=>x.id===cid); openModal('Certificate: '+c.name, `<div style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:700">${c.name}</div><div class="muted">Uploaded: ${new Date(c.date).toLocaleDateString()}</div><div style="margin-top:8px"><img src="${c.data}" style="max-width:100%;border-radius:8px" /></div><div style="margin-top:8px"><button class="cta" onclick="verifyCert('${uid}','${cid}')">Mark Verify</button></div></div>`); }
+    function verifyCert(uid,cid){ const users=lsGet('users',[]); const u=users.find(x=>x.id===uid); const c=u.certs.find(x=>x.id===cid); c.verified=true; lsSet('users',users); alert('Marked verified'); renderProfilePreview(); closeModal(); }
+
+    /* Teams */
+    function createTeam(){ const name=document.getElementById('teamName').value || 'Team '+Date.now(); const tags=(document.getElementById('teamTags').value||'').split(',').map(s=>s.trim()).filter(Boolean); const teams=lsGet('teams',[]); const id='team-'+Date.now(); teams.push({id,name,tags,members: currentUserId? [currentUserId]:[]}); lsSet('teams',teams); renderTeams(); }
+    function renderTeams(){ const list=document.getElementById('teamsList'); list.innerHTML=''; const teams=lsGet('teams',[]); teams.forEach(t=>{ const el=document.createElement('div'); el.className='team-card card'; el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800">${t.name}</div><div class="muted">${t.tags.join(', ')}</div></div><div><div class="muted">${t.members.length} members</div><div style="margin-top:8px"><button class="cta" onclick="openTeam('${t.id}')">Open</button> <button class="nav-btn" onclick="joinTeam('${t.id}')">Join</button></div></div></div>`; list.appendChild(el); }); renderMembers(); }
+
+    function openTeam(id){ openModal('Team', `<div id="teamPanel${id}"></div>`); renderTeamPanel(id); }
+    function renderTeamPanel(id){ const teams=lsGet('teams',[]); const t=teams.find(x=>x.id===id); const users=lsGet('users',[]); const members=t.members.map(m=>users.find(u=>u.id===m)); const html=`<div style="display:flex;gap:12px"><div style="flex:1"><div style="font-weight:800">${t.name}</div><div class="muted">Tags: ${t.tags.join(', ')}</div><div style="margin-top:12px">Members:<div>${members.map(m=>`<div style="padding:8px;border-radius:8px;margin-top:6px;background:rgba(255,255,255,0.02)">${m?m.name:'Unknown'}</div>`).join('')}</div></div></div><div style="width:360px"><div class="chat"><div class="messages" id="messages-${id}"></div><div class="chat-input"><input id="msgInput-${id}" placeholder="Type message" /><button class="cta" onclick="sendMsg('${id}')">Send</button></div></div></div></div>`; document.getElementById('teamPanel'+id).innerHTML=html; renderMessages(id); }
+
+    function joinTeam(id){ if(!currentUserId){alert('Login to join');return} const teams=lsGet('teams',[]); const t=teams.find(x=>x.id===id); if(!t.members.includes(currentUserId)) t.members.push(currentUserId); lsSet('teams',teams); alert('Joined'); renderTeams(); }
+
+    /* Chat */
+    function renderMessages(teamId){ const msgs=lsGet('messages',{}); const list=document.getElementById('messages-'+teamId); if(!list) return; list.innerHTML=''; (msgs[teamId]||[]).forEach(m=>{ const el=document.createElement('div'); el.className='msg '+(m.authorId===currentUserId?'me':'other'); el.innerHTML=`<div style="font-size:12px;color:var(--muted)">${m.authorName} • ${new Date(m.time).toLocaleTimeString()}</div><div style="margin-top:4px">${m.text}</div>`; list.appendChild(el); }); list.scrollTop=list.scrollHeight; }
+    function sendMsg(teamId){ const input=document.getElementById('msgInput-'+teamId); const text=input.value.trim(); if(!text) return; const users=lsGet('users',[]); const author = users.find(u=>u.id===currentUserId) || {name:'Guest',id:null}; const msgs=lsGet('messages',{}); msgs[teamId]=msgs[teamId]||[]; msgs[teamId].push({authorId:author.id,authorName:author.name,text,time:Date.now()}); lsSet('messages',msgs); input.value=''; renderMessages(teamId); }
+
+    function renderTeamPanelInModal(id){ renderTeamPanel(id); }
+
+    /* Chat quick open in dashboard */
+    function joinChat(){ const tid=document.getElementById('teamIdForChat').value || 'team-1'; openModal('Chat: '+tid, `<div class="chat"><div class="messages" id="messages-${tid}"></div><div class="chat-input"><input id="msgInput-${tid}" placeholder="Type message" /><button class="cta" onclick="sendMsg('${tid}')">Send</button></div></div>`); renderMessages(tid); }
+
+    /* Members / search */
+    function renderMembers(filter){ const list=document.getElementById('membersList'); list.innerHTML=''; const users=lsGet('users',[]); const f=(filter||'').toLowerCase(); const filtered= users.filter(u=> !f || (u.skills||[]).join(' ').toLowerCase().includes(f) || u.name.toLowerCase().includes(f)); filtered.forEach(u=>{ const el=document.createElement('div'); el.className='member'; el.innerHTML=`<div style="display:flex;gap:10px;align-items:center"><div class="avatar">${u.name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase()}</div><div style="flex:1"><div style="font-weight:800">${u.name}</div><div class="muted">${u.education||''}</div><div class="pills" style="margin-top:8px">${(u.skills||[]).map(s=>`<div class='pill'>${s}</div>`).join('')}</div></div></div>`; el.addEventListener('click',()=>openProfileModal(u.id)); list.appendChild(el); }); renderPopularTags(); }
+    function openProfileModal(id){ const u=lsGet('users',[]).find(x=>x.id===id); const certs=(u.certs||[]).map(c=>`<div style="margin-top:6px">${c.name} <span class="muted">${new Date(c.date).toLocaleDateString()}</span> ${c.verified?'<span style="color:#6ee7b7">Verified</span>':'<span class="muted">Not verified</span>'} <button class="nav-btn" onclick="viewCert('${u.id}','${c.id}')">View</button></div>`).join(''); openModal(u.name, `<div style="display:flex;gap:12px"><div style="width:160px"><div class="avatar" style="width:120px;height:120px;border-radius:14px;font-size:28px">${u.name.split(' ').map(p=>p[0]).slice(0,2).join('').toUpperCase()}</div></div><div style="flex:1"><div style="font-weight:800">${u.name}</div><div class="muted">${u.headline||''}</div><div style="margin-top:8px"><strong>Skills:</strong> ${(u.skills||[]).join(', ')}</div><div style="margin-top:8px"><strong>Education:</strong> ${u.education||'—'}</div><div style="margin-top:8px"><strong>Certificates:</strong>${certs||'<div class="muted">No certificates</div>'}</div></div></div>`); }
+
+    function doSearch(){ const q=document.getElementById('skillSearch')?document.getElementById('skillSearch').value:document.getElementById('quickSearch').value; renderMembers(q); switchSection('teams'); }
+
+    function renderPopularTags(){ const tagsContainer=document.getElementById('popularTags'); const users=lsGet('users',[]); const counts={}; users.forEach(u=> (u.skills||[]).forEach(s=> counts[s]=(counts[s]||0)+1)); tagsContainer.innerHTML=''; Object.keys(counts).sort((a,b)=>counts[b]-counts[a]).slice(0,8).forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.innerText=t; b.onclick=()=>{ document.getElementById('skillSearch').value=t; doSearch(); }; tagsContainer.appendChild(b); }); }
+
+    /* initial render */
+    renderMembers(); renderTeams(); renderProfilePreview();
+  </script>
+</body>
+</html>
